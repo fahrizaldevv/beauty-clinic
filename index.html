@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Beauty Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6F1;--warm-white:#FDF9F5;--gold:#C9A96E;--gold-light:#E8D5B0;--gold-dark:#9C7A3C;
+  --charcoal:#1C1C1E;--dark:#0D0D0D;--mid:#5A5A5A;--border:rgba(201,169,110,0.25);
+  --font-display:'Cormorant Garamond',serif;--font-body:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--charcoal);font-family:var(--font-body);font-weight:300;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;background:transparent}
+nav.scrolled{background:rgba(250,246,241,0.92);backdrop-filter:blur(12px);padding:1rem 4rem;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.6rem;font-weight:400;letter-spacing:.1em;color:var(--charcoal);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--gold);color:#fff;padding:.6rem 1.8rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;font-family:var(--font-body);font-weight:400;transition:all .3s}
+.nav-cta:hover{background:var(--gold-dark)}
+
+.hero{height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{background:var(--charcoal);display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden}
+.hero-left::before{content:'';position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;border:1px solid var(--border);border-radius:50%;opacity:.3}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0}
+.hero-title{font-family:var(--font-display);font-size:clamp(3rem,5vw,5rem);font-weight:300;line-height:1.05;color:#fff;margin-bottom:1.5rem;opacity:0}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.55);max-width:380px;margin-bottom:2.5rem;opacity:0}
+.hero-actions{display:flex;gap:1rem;align-items:center;opacity:0}
+.btn-primary{background:var(--gold);color:#fff;padding:.9rem 2.2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;font-family:var(--font-body);font-weight:400;transition:all .3s}
+.btn-primary:hover{background:var(--gold-dark);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.7);padding:.9rem 2.2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:var(--font-body);font-weight:400;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-right{position:relative;overflow:hidden}
+.hero-img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.5s ease}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,.25) 0%,transparent 60%)}
+.hero-badge{position:absolute;bottom:3rem;right:3rem;width:110px;height:110px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;opacity:0}
+.hero-badge span:first-child{font-family:var(--font-display);font-size:1.8rem;color:#fff;line-height:1}
+.hero-badge span:last-child{font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:.2rem}
+
+.marquee-wrap{background:var(--gold);overflow:hidden;padding:.8rem 0}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee 22s linear infinite}
+.marquee-item{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:1.5rem}
+.marquee-dot{width:4px;height:4px;background:rgba(255,255,255,.5);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.about{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1400px;margin:0 auto}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:relative}
+.about-img-main{grid-column:1/-1;height:320px;overflow:hidden;position:relative}
+.about-img-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block}
+.about-img-main:hover img{transform:scale(1.04)}
+.about-img-small{height:180px;overflow:hidden}
+.about-img-small img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block}
+.about-img-small:hover img{transform:scale(1.04)}
+.about-accent{position:absolute;top:-20px;left:-20px;width:80px;height:80px;border:1px solid var(--gold);z-index:-1}
+.section-eyebrow{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.15;margin-bottom:1.5rem}
+.section-title em{font-style:italic;color:var(--gold-dark)}
+.about-text{font-size:.9rem;line-height:1.9;color:var(--mid);margin-bottom:2rem}
+.about-stats{display:flex;gap:3rem}
+.stat-num{font-family:var(--font-display);font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-top:.3rem}
+
+.services{padding:6rem 4rem;background:var(--charcoal);position:relative;overflow:hidden}
+.services-header{text-align:center;margin-bottom:4rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);max-width:1400px;margin:0 auto}
+.service-card{background:var(--charcoal);padding:2.5rem;position:relative;overflow:hidden;cursor:pointer;transition:background .4s}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.service-card:hover{background:#242424}
+.service-card:hover::before{transform:scaleX(1)}
+.service-img{width:100%;height:160px;object-fit:cover;margin-bottom:1.5rem;display:block;transition:transform .5s ease;filter:brightness(.85)}
+.service-card:hover .service-img{transform:scale(1.03);filter:brightness(1)}
+.service-num{font-family:var(--font-display);font-size:4rem;font-weight:300;color:rgba(201,169,110,.12);position:absolute;top:1.5rem;right:2rem;line-height:1}
+.service-name{font-family:var(--font-display);font-size:1.5rem;font-weight:300;color:#fff;margin-bottom:.8rem;line-height:1.2}
+.service-desc{font-size:.82rem;line-height:1.8;color:rgba(255,255,255,.45);margin-bottom:1.5rem}
+.service-link{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:.6rem;transition:gap .3s}
+.service-link:hover{gap:1rem}
+.service-arrow{width:20px;height:1px;background:var(--gold);position:relative;flex-shrink:0}
+.service-arrow::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+
+.team{padding:8rem 4rem;max-width:1400px;margin:0 auto}
+.team-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.team-card{position:relative;overflow:hidden;cursor:pointer}
+.team-img{width:100%;height:340px;object-fit:cover;object-position:top;display:block;transition:transform .6s ease,filter .4s ease;filter:grayscale(15%)}
+.team-card:hover .team-img{transform:scale(1.05);filter:grayscale(0)}
+.team-info{padding:1.2rem 0 0}
+.team-name{font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:.2rem}
+.team-role{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.team-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.88) 0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem}
+.team-card:hover .team-overlay{opacity:1}
+.team-overlay-text{color:rgba(255,255,255,.85);font-size:.82rem;line-height:1.7}
+
+.gallery{background:var(--warm-white);padding:6rem 0;overflow:hidden}
+.gallery-header{padding:0 4rem 3rem}
+.gallery-scroll{display:flex;gap:1.5rem;padding:0 4rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery-scroll::-webkit-scrollbar{display:none}
+.gallery-item{flex-shrink:0;width:320px;height:420px;overflow:hidden;scroll-snap-align:start;position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gallery-item:hover img{transform:scale(1.08)}
+
+.testimonials{padding:8rem 4rem;background:var(--cream);max-width:1400px;margin:0 auto}
+.testimonials-header{text-align:center;margin-bottom:4rem}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testimonial-card{background:#fff;padding:2.5rem;border:1px solid var(--border);position:relative}
+.testimonial-card::before{content:'\201C';font-family:var(--font-display);font-size:5rem;line-height:1;color:var(--gold-light);position:absolute;top:.5rem;left:1.5rem;opacity:.5}
+.testimonial-text{font-family:var(--font-display);font-size:1.05rem;font-weight:300;font-style:italic;line-height:1.7;color:var(--charcoal);margin-bottom:1.5rem;position:relative;z-index:1;padding-top:1.5rem}
+.testimonial-author{display:flex;align-items:center;gap:1rem}
+.author-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top}
+.author-name{font-size:.85rem;font-weight:400;color:var(--charcoal)}
+.author-desc{font-size:.72rem;letter-spacing:.1em;color:var(--gold)}
+.stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:.1em}
+
+.booking{background:var(--charcoal);padding:8rem 4rem;text-align:center;position:relative;overflow:hidden}
+.booking::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border:1px solid rgba(201,169,110,.1);border-radius:50%}
+.booking::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;border:1px solid rgba(201,169,110,.07);border-radius:50%}
+.booking-content{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.booking-sub{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.8;margin-bottom:3rem}
+.booking-form{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.booking-input{background:rgba(255,255,255,.07);border:1px solid rgba(201,169,110,.25);padding:.9rem 1.5rem;color:#fff;font-family:var(--font-body);font-size:.85rem;font-weight:300;outline:none;transition:border-color .3s;width:200px}
+.booking-input::placeholder{color:rgba(255,255,255,.35)}
+.booking-input:focus{border-color:var(--gold)}
+select.booking-input option{background:#1C1C1E;color:#fff}
+
+footer{background:var(--dark);padding:5rem 4rem 2rem;color:rgba(255,255,255,.5)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand{font-family:var(--font-display);font-size:1.6rem;font-weight:400;color:#fff;margin-bottom:1rem}
+.footer-brand span{color:var(--gold)}
+.footer-about{font-size:.82rem;line-height:1.8;max-width:260px}
+.footer-title{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,.45);font-size:.83rem;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.05em}
+.social-links{display:flex;gap:1.5rem;margin-top:1.5rem}
+.social-link{width:36px;height:36px;border:1px solid rgba(201,169,110,.25);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:.1em;text-decoration:none;transition:all .3s}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-indicator{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:10}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollLine 2s ease-in-out infinite}
+.scroll-text{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+@keyframes scrollLine{0%,100%{opacity:.3}50%{opacity:1}}
+.reveal{opacity:0;transform:translateY(30px)}
+.reveal-left{opacity:0;transform:translateX(-40px)}
+.reveal-right{opacity:0;transform:translateX(40px)}
+
+@media(max-width:900px){
+  nav{padding:1.2rem 2rem}
+  nav.scrolled{padding:.8rem 2rem}
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-left{padding:7rem 2rem 3rem}
+  .hero-right{height:55vw}
+  .about{padding:4rem 2rem;grid-template-columns:1fr;gap:3rem}
+  .services{padding:4rem 2rem}
+  .services-grid{grid-template-columns:1fr}
+  .team{padding:4rem 2rem}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .testimonials{padding:4rem 2rem}
+  .testimonials-grid{grid-template-columns:1fr}
+  .booking{padding:5rem 2rem}
+  footer{padding:3rem 2rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Lumi<span>è</span>re</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Specialists</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow" id="he">Award-Winning Beauty & Aesthetics</p>
+    <h1 class="hero-title" id="ht">Reveal Your<br><em>Natural</em><br>Radiance</h1>
+    <p class="hero-sub" id="hs">Bespoke aesthetic treatments crafted with precision and artistry. Where science meets beauty in an atmosphere of pure luxury.</p>
+    <div class="hero-actions" id="ha">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Consultation</button>
+      <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+  <div class="hero-right" style="position:relative;overflow:hidden">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=80" alt="Beauty treatment" class="hero-img" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge" id="hb">
+      <span>15+</span>
+      <span>Years of<br>Excellence</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Facial Rejuvenation<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Botox & Fillers<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Laser Therapy<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Body Sculpting<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Skin Resurfacing<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Restoration<div class="marquee-dot"></div></div>
+    <div class="marquee-item">IV Wellness Drips<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Microneedling<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Chemical Peels<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Facial Rejuvenation<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Botox & Fillers<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Laser Therapy<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Body Sculpting<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Skin Resurfacing<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Restoration<div class="marquee-dot"></div></div>
+    <div class="marquee-item">IV Wellness Drips<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Microneedling<div class="marquee-dot"></div></div>
+    <div class="marquee-item">Chemical Peels<div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-grid reveal-left">
+    <div class="about-accent"></div>
+    <div class="about-img-main">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80" alt="Clinic interior">
+    </div>
+    <div class="about-img-small">
+      <img src="https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?w=400&q=80" alt="Treatment room">
+    </div>
+    <div class="about-img-small">
+      <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80" alt="Skincare products">
+    </div>
+  </div>
+  <div class="reveal-right">
+    <p class="section-eyebrow">Our Philosophy</p>
+    <h2 class="section-title">Where <em>Science</em> Meets<br>the Art of Beauty</h2>
+    <p class="about-text">Founded in 2009, Lumière Beauty Clinic has redefined aesthetic medicine in the heart of the city. Our team of board-certified specialists combines cutting-edge technology with an artist's touch, delivering results that are as subtle as they are transformative.</p>
+    <p class="about-text">We believe every client deserves a bespoke experience — from the initial consultation to the final reveal. Our clinic is built on the philosophy that true beauty enhancement starts with listening, understanding, and respecting your unique features.</p>
+    <div class="about-stats">
+      <div><div class="stat-num" data-target="12000">0</div><div class="stat-label">Happy Clients</div></div>
+      <div><div class="stat-num" data-target="15">0</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num" data-target="98">0</div><div class="stat-label">% Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title" style="color:#fff">Our <em style="color:var(--gold-light)">Signature</em> Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80" alt="Facial Rejuvenation">
+      <div class="service-num">01</div>
+      <h3 class="service-name">Facial Rejuvenation</h3>
+      <p class="service-desc">Advanced anti-aging treatments including Botox, dermal fillers, and thread lifts designed to restore youthful contours naturally.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Laser Therapy">
+      <div class="service-num">02</div>
+      <h3 class="service-name">Laser Therapy</h3>
+      <p class="service-desc">State-of-the-art laser treatments for skin resurfacing, pigmentation correction, vascular lesions, and permanent hair reduction.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="Body Sculpting">
+      <div class="service-num">03</div>
+      <h3 class="service-name">Body Sculpting</h3>
+      <p class="service-desc">Non-surgical body contouring using CoolSculpting, HIFU, and RF technologies to eliminate stubborn fat and tighten skin.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80" alt="Skin Resurfacing">
+      <div class="service-num">04</div>
+      <h3 class="service-name">Skin Resurfacing</h3>
+      <p class="service-desc">Medical-grade chemical peels, microneedling with PRP, and fractional treatments for flawless, luminous skin texture.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair Restoration">
+      <div class="service-num">05</div>
+      <h3 class="service-name">Hair Restoration</h3>
+      <p class="service-desc">PRP therapy, exosome treatments, and low-level laser therapy to stimulate natural hair regrowth and restore fullness.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+    <div class="service-card">
+      <img class="service-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="IV Wellness">
+      <div class="service-num">06</div>
+      <h3 class="service-name">IV Wellness Drips</h3>
+      <p class="service-desc">Customised intravenous vitamin infusions for radiance, energy, immunity, and anti-aging — beauty nourished from within.</p>
+      <a class="service-link" href="#">Learn More <span class="service-arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header">
+    <div>
+      <p class="section-eyebrow">Expert Hands</p>
+      <h2 class="section-title">Meet Our <em>Specialists</em></h2>
+    </div>
+    <button style="background:transparent;color:var(--gold);border:1px solid var(--gold);padding:.7rem 2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--font-body)">View All Team →</button>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <img class="team-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80" alt="Dr. Sophia Reeves">
+      <div class="team-overlay"><p class="team-overlay-text">Specialist in advanced facial aesthetics with 12+ years of clinical excellence.</p></div>
+      <div class="team-info">
+        <div class="team-name">Dr. Sophia Reeves</div>
+        <div class="team-role">Medical Director & Aesthetic Physician</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <img class="team-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="Dr. James Hartley">
+      <div class="team-overlay"><p class="team-overlay-text">Board-certified dermatologist specialising in laser treatments and skin rejuvenation.</p></div>
+      <div class="team-info">
+        <div class="team-name">Dr. James Hartley</div>
+        <div class="team-role">Dermatologist & Laser Specialist</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <img class="team-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Amara Chen">
+      <div class="team-overlay"><p class="team-overlay-text">Expert in non-surgical body contouring and regenerative aesthetics protocols.</p></div>
+      <div class="team-info">
+        <div class="team-name">Dr. Amara Chen</div>
+        <div class="team-role">Body Contouring Specialist</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <img class="team-img" src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=500&q=80" alt="Dr. Lena Kovacs">
+      <div class="team-overlay"><p class="team-overlay-text">15 years experience in trichology and advanced hair restoration technologies.</p></div>
+      <div class="team-info">
+        <div class="team-name">Dr. Lena Kovacs</div>
+        <div class="team-role">Trichologist & Hair Restoration Expert</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="section-eyebrow">Our Space</p>
+    <h2 class="section-title">A Sanctuary of <em>Elegance</em></h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&q=80" alt="Clinic lobby"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80" alt="Treatment"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=80" alt="Consultation room"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=500&q=80" alt="Skincare"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=500&q=80" alt="Facial treatment"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <p class="section-eyebrow">Client Stories</p>
+    <h2 class="section-title">Voices of <em>Transformation</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The results exceeded every expectation. Dr. Reeves has a gift for understanding exactly what you want — subtle, natural, and utterly stunning."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Amelia Richardson">
+        <div><div class="author-name">Amelia Richardson</div><div class="author-desc">Facial Rejuvenation Client</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Three sessions of laser treatment and my skin has never looked better. The clinic is pristine, the staff extraordinary, and the results speak for themselves."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Marcus Webb">
+        <div><div class="author-name">Marcus Webb</div><div class="author-desc">Laser Therapy Client</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I was nervous about my first aesthetic treatment, but the team put me completely at ease. Six months on and I still can't believe the transformation."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Sophie Laurent">
+        <div><div class="author-name">Sophie Laurent</div><div class="author-desc">Body Sculpting Client</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-content">
+    <p class="section-eyebrow" style="color:var(--gold)">Begin Your Journey</p>
+    <h2 class="section-title" style="color:#fff;font-size:clamp(2.5rem,4vw,3.8rem)">Reserve Your <em style="color:var(--gold-light)">Consultation</em></h2>
+    <p class="booking-sub">Take the first step towards the most refined version of yourself. Our specialists will craft a treatment plan tailored exclusively for you.</p>
+    <div class="booking-form">
+      <input class="booking-input" type="text" placeholder="Your Name">
+      <input class="booking-input" type="tel" placeholder="Phone Number">
+      <select class="booking-input">
+        <option value="" disabled selected>Select Service</option>
+        <option>Facial Rejuvenation</option>
+        <option>Laser Therapy</option>
+        <option>Body Sculpting</option>
+        <option>Skin Resurfacing</option>
+        <option>Hair Restoration</option>
+        <option>IV Wellness Drips</option>
+      </select>
+      <button class="btn-primary">Book Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Lumi<span>è</span>re</div>
+      <p class="footer-about">A sanctuary of aesthetic excellence. Where cutting-edge science and artistry converge to reveal your most radiant self.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">IG</a>
+        <a class="social-link" href="#">FB</a>
+        <a class="social-link" href="#">TW</a>
+        <a class="social-link" href="#">LI</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#">Facial Rejuvenation</a></li>
+        <li><a href="#">Laser Therapy</a></li>
+        <li><a href="#">Body Sculpting</a></li>
+        <li><a href="#">Skin Resurfacing</a></li>
+        <li><a href="#">Hair Restoration</a></li>
+        <li><a href="#">IV Wellness Drips</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Clinic</p>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Specialists</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Client Stories</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Contact</p>
+      <ul class="footer-links">
+        <li><a href="#">12 Belgravia Place, London</a></li>
+        <li><a href="#">+44 20 7946 0321</a></li>
+        <li><a href="#">hello@lumiereclinic.com</a></li>
+        <li style="margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.3)">Mon–Fri: 9am – 7pm</li>
+        <li style="font-size:.8rem;color:rgba(255,255,255,.3)">Sat: 10am – 5pm</li>
+        <li style="font-size:.8rem;color:rgba(255,255,255,.3)">Sun: Closed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lumière Beauty Clinic. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.timeline({delay:.3})
+  .to('#he',{opacity:1,y:0,duration:.8,ease:'power3.out'})
+  .to('#ht',{opacity:1,y:0,duration:1,ease:'power3.out'},'-=.5')
+  .to('#hs',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.6')
+  .to('#ha',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.5')
+  .to('#hb',{opacity:1,scale:1,duration:.6,ease:'back.out(1.7)'},'-=.3');
+
+gsap.to('#heroImg',{scale:1,duration:2.5,ease:'power2.out'});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+});
+gsap.utils.toArray('.reveal-left').forEach(el=>{
+  gsap.to(el,{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}});
+});
+gsap.utils.toArray('.reveal-right').forEach(el=>{
+  gsap.to(el,{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}});
+});
+
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const target=+el.dataset.target;
+  ScrollTrigger.create({trigger:el,start:'top 80%',onEnter:()=>{
+    gsap.to({val:0},{val:target,duration:2,ease:'power2.out',onUpdate:function(){
+      el.textContent=Math.round(this.targets()[0].val).toLocaleString()+(target===98?'%':target===15?'+':'');
+    }});
+  },once:true});
+});
+
+gsap.utils.toArray('.service-card').forEach((card,i)=>{
+  gsap.from(card,{opacity:0,y:30,duration:.6,ease:'power2.out',delay:i*.08,scrollTrigger:{trigger:'.services-grid',start:'top 75%'}});
+});
+
+gsap.utils.toArray('.gallery-item').forEach((item,i)=>{
+  gsap.from(item,{opacity:0,y:40,duration:.7,ease:'power2.out',delay:i*.1,scrollTrigger:{trigger:'.gallery',start:'top 80%'}});
+});
+
+gsap.from('.booking-content',{opacity:0,y:50,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.booking',start:'top 70%'}});
+gsap.from('footer .footer-grid',{opacity:0,y:30,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'footer',start:'top 85%'}});
+</script>
+</body>
+</html>
